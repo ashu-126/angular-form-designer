@@ -1,0 +1,215 @@
+<div class="property-editor">
+    <h3>Properties</h3>
+  
+    <div *ngIf="!selectedControl" class="no-selection">
+      <p>Select a control to edit its properties</p>
+    </div>
+  
+    <div *ngIf="selectedControl" class="properties-form">
+      
+      <!-- Basic Properties -->
+      <div class="property-section">
+        <h4>Basic Properties</h4>
+        
+        <div class="property-group">
+          <label>Control ID</label>
+          <input 
+            type="text" 
+            [value]="selectedControl.id" 
+            disabled
+            class="readonly-input"
+          >
+        </div>
+  
+        <div class="property-group">
+          <label>Control Type</label>
+          <input 
+            type="text" 
+            [value]="selectedControl.type" 
+            disabled
+            class="readonly-input"
+          >
+        </div>
+  
+        <div class="property-group">
+          <label>Label</label>
+          <input 
+            type="text" 
+            [value]="selectedControl.label" 
+            (input)="updateProperty('label', $any($event.target).value)"
+          >
+        </div>
+  
+        <div class="property-group">
+          <label>Placeholder</label>
+          <input 
+            type="text" 
+            [value]="selectedControl.placeholder" 
+            (input)="updateProperty('placeholder', $any($event.target).value)"
+          >
+        </div>
+  
+        <div class="property-group">
+          <label>Default Value</label>
+          <input 
+            type="text" 
+            [value]="selectedControl.value" 
+            (input)="updateProperty('value', $any($event.target).value)"
+          >
+        </div>
+  
+        <div class="property-group checkbox-group">
+          <label>
+            <input 
+              type="checkbox" 
+              [checked]="selectedControl.required" 
+              (change)="updateProperty('required', $any($event.target).checked)"
+            >
+            Required
+          </label>
+        </div>
+  
+        <div class="property-group checkbox-group">
+          <label>
+            <input 
+              type="checkbox" 
+              [checked]="selectedControl.disabled" 
+              (change)="updateProperty('disabled', $any($event.target).checked)"
+            >
+            Disabled
+          </label>
+        </div>
+      </div>
+  
+      <!-- Options (for select, radio, checkbox) -->
+      <div class="property-section" *ngIf="selectedControl.type === 'select' || selectedControl.type === 'radio'">
+        <h4>Options</h4>
+        
+        <div class="options-list">
+          <div class="option-item" *ngFor="let option of selectedControl.options; let i = index; trackBy: trackByIndex">
+            <input 
+              type="text" 
+              [value]="option" 
+              (input)="selectedControl.options![i] = $any($event.target).value; updateProperty('options', selectedControl.options)"
+            >
+            <button class="btn-remove-option" (click)="removeOption(i)">×</button>
+          </div>
+        </div>
+  
+        <div class="add-option-group">
+          <input 
+            type="text" 
+            [(ngModel)]="newOption" 
+            placeholder="New option"
+            (keyup.enter)="addOption()"
+          >
+          <button class="btn-add-option" (click)="addOption()">Add</button>
+        </div>
+      </div>
+  
+      <!-- Validation -->
+      <div class="property-section">
+        <h4>Validation</h4>
+  
+        <div class="property-group" *ngIf="selectedControl.type === 'textbox' || selectedControl.type === 'textarea'">
+          <label>Min Length</label>
+          <input 
+            type="number" 
+            [value]="selectedControl.validation?.minLength" 
+            (input)="updateValidation('minLength', $any($event.target).value ? +$any($event.target).value : null)"
+          >
+        </div>
+  
+        <div class="property-group" *ngIf="selectedControl.type === 'textbox' || selectedControl.type === 'textarea'">
+          <label>Max Length</label>
+          <input 
+            type="number" 
+            [value]="selectedControl.validation?.maxLength" 
+            (input)="updateValidation('maxLength', $any($event.target).value ? +$any($event.target).value : null)"
+          >
+        </div>
+  
+        <div class="property-group" *ngIf="selectedControl.type === 'number'">
+          <label>Min Value</label>
+          <input 
+            type="number" 
+            [value]="selectedControl.validation?.min" 
+            (input)="updateValidation('min', $any($event.target).value ? +$any($event.target).value : null)"
+          >
+        </div>
+  
+        <div class="property-group" *ngIf="selectedControl.type === 'number'">
+          <label>Max Value</label>
+          <input 
+            type="number" 
+            [value]="selectedControl.validation?.max" 
+            (input)="updateValidation('max', $any($event.target).value ? +$any($event.target).value : null)"
+          >
+        </div>
+      </div>
+  
+      <!-- Styles -->
+      <div class="property-section">
+        <h4>Styles</h4>
+  
+        <div class="property-group">
+          <label>Width</label>
+          <input 
+            type="text" 
+            [value]="selectedControl.styles?.width" 
+            (input)="updateStyle('width', $any($event.target).value)"
+            placeholder="100%"
+          >
+        </div>
+  
+        <div class="property-group">
+          <label>Font Size</label>
+          <input 
+            type="text" 
+            [value]="selectedControl.styles?.fontSize" 
+            (input)="updateStyle('fontSize', $any($event.target).value)"
+            placeholder="14px"
+          >
+        </div>
+  
+        <div class="property-group">
+          <label>Padding</label>
+          <input 
+            type="text" 
+            [value]="selectedControl.styles?.padding" 
+            (input)="updateStyle('padding', $any($event.target).value)"
+            placeholder="8px"
+          >
+        </div>
+  
+        <div class="property-group">
+          <label>Border Radius</label>
+          <input 
+            type="text" 
+            [value]="selectedControl.styles?.borderRadius" 
+            (input)="updateStyle('borderRadius', $any($event.target).value)"
+            placeholder="4px"
+          >
+        </div>
+  
+        <div class="property-group">
+            <label>Text Color</label>
+            <input 
+              type="color" 
+              [value]="selectedControl.styles?.color || '#000000'" 
+              (change)="updateStyle('color', $any($event.target).value)"
+            >
+          </div>
+          
+          <div class="property-group">
+            <label>Background Color</label>
+            <input 
+              type="color" 
+              [value]="selectedControl.styles?.backgroundColor || '#ffffff'" 
+              (change)="updateStyle('backgroundColor', $any($event.target).value)"
+            >
+          </div>
+      </div>
+  
+    </div>
+  </div>

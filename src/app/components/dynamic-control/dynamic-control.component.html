@@ -1,0 +1,159 @@
+<div class="dynamic-control-wrapper">
+  <label *ngIf="control.label" class="control-label">
+    {{ control.label }}
+    <span *ngIf="control.required" class="required-mark">*</span>
+  </label>
+
+  <!-- TextBox -->
+  <input
+    *ngIf="control.type === 'textbox'"
+    type="text"
+    [value]="control.value"
+    [placeholder]="control.placeholder"
+    [required]="control.required"
+    [disabled]="control.disabled"
+    [ngStyle]="getControlStyles()"
+    class="form-control"
+  />
+
+  <!-- TextArea -->
+  <textarea
+    *ngIf="control.type === 'textarea'"
+    [value]="control.value"
+    [placeholder]="control.placeholder"
+    [required]="control.required"
+    [disabled]="control.disabled"
+    [ngStyle]="getControlStyles()"
+    class="form-control"
+    rows="4"
+  ></textarea>
+
+  <!-- Number -->
+  <input
+    *ngIf="control.type === 'number'"
+    type="number"
+    [value]="control.value"
+    [placeholder]="control.placeholder"
+    [required]="control.required"
+    [disabled]="control.disabled"
+    [min]="control.validation?.min"
+    [max]="control.validation?.max"
+    [ngStyle]="getControlStyles()"
+    class="form-control"
+  />
+
+  <!-- Email -->
+  <input
+    *ngIf="control.type === 'email'"
+    type="email"
+    [value]="control.value"
+    [placeholder]="control.placeholder"
+    [required]="control.required"
+    [disabled]="control.disabled"
+    [ngStyle]="getControlStyles()"
+    class="form-control"
+  />
+
+  <!-- Password -->
+  <input
+    *ngIf="control.type === 'password'"
+    type="password"
+    [value]="control.value"
+    [placeholder]="control.placeholder"
+    [required]="control.required"
+    [disabled]="control.disabled"
+    [ngStyle]="getControlStyles()"
+    class="form-control"
+  />
+
+  <!-- Checkbox -->
+  <div *ngIf="control.type === 'checkbox'" class="checkbox-wrapper">
+    <label class="checkbox-label">
+      <input
+        type="checkbox"
+        [checked]="control.value"
+        [required]="control.required"
+        [disabled]="control.disabled"
+        class="checkbox-input"
+      />
+      <span [ngStyle]="{'color': control.styles?.color, 'font-size': control.styles?.fontSize}">
+        {{ control.placeholder || 'Checkbox option' }}
+      </span>
+    </label>
+  </div>
+
+  <!-- Radio -->
+  <div *ngIf="control.type === 'radio'" class="radio-wrapper">
+    <div *ngFor="let option of control.options; let i = index" class="radio-option">
+      <label class="radio-label">
+        <input
+          type="radio"
+          [name]="control.id"
+          [value]="option"
+          [checked]="control.value === option"
+          [required]="control.required"
+          [disabled]="control.disabled"
+          class="radio-input"
+        />
+        <span [ngStyle]="{'color': control.styles?.color, 'font-size': control.styles?.fontSize}">
+          {{ option }}
+        </span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Dropdown/Select -->
+  <select
+    *ngIf="control.type === 'select'"
+    [value]="control.value"
+    [required]="control.required"
+    [disabled]="control.disabled"
+    [ngStyle]="getControlStyles()"
+    class="form-control"
+  >
+    <option value="" disabled selected>{{ control.placeholder || 'Select an option' }}</option>
+    <option *ngFor="let option of control.options" [value]="option">
+      {{ option }}
+    </option>
+  </select>
+
+  <!-- Date -->
+  <input
+    *ngIf="control.type === 'date'"
+    type="date"
+    [value]="control.value"
+    [required]="control.required"
+    [disabled]="control.disabled"
+    [ngStyle]="getControlStyles()"
+    class="form-control"
+  />
+
+  <!-- File Upload -->
+  <input
+    *ngIf="control.type === 'file'"
+    type="file"
+    [required]="control.required"
+    [disabled]="control.disabled"
+    [ngStyle]="getControlStyles()"
+    class="form-control"
+  />
+
+  <!-- Button -->
+  <button
+    *ngIf="control.type === 'button'"
+    [disabled]="control.disabled"
+    [ngStyle]="getControlStyles()"
+    class="btn-control"
+  >
+    {{ control.label }}
+  </button>
+
+  <!-- Label -->
+  <p
+    *ngIf="control.type === 'label'"
+    [ngStyle]="getControlStyles()"
+    class="label-control"
+  >
+    {{ control.value || control.label }}
+  </p>
+</div>

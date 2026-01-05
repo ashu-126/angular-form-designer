@@ -1,0 +1,48 @@
+<div
+  class="canvas-area"
+  [class.dragging-over]="isDraggingOver"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave($event)"
+  (drop)="onDrop($event)"
+  (click)="onCanvasClick()"
+>
+  <div *ngIf="controlsOnCanvas.length === 0" class="empty-canvas">
+    <p>Drag and drop controls here to start building your form</p>
+  </div>
+
+  <div class="canvas-controls">
+    <div
+      class="canvas-control-item"
+      [class.selected]="selectedControlId === control.id"
+      [class.drag-over]="dragOverIndex === i"
+      [class.dragging]="draggedControlIndex === i"
+      *ngFor="let control of controlsOnCanvas; let i = index"
+      draggable="true"
+      (click)="select(control, $event)"
+      (dragstart)="onControlDragStart($event, i)"
+      (dragend)="onControlDragEnd($event)"
+      (dragover)="onControlDragOver($event, i)"
+      (dragenter)="onControlDragEnter($event, i)"
+      (dragleave)="onControlDragLeave($event, i)"
+      (drop)="onControlDrop($event, i)"
+    >
+      <!-- Replace the drag-handle div in design-canvas.component.html with this: -->
+      <div class="drag-handle" title="Drag to reorder">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <circle cx="6" cy="3" r="1.5" />
+          <circle cx="10" cy="3" r="1.5" />
+          <circle cx="6" cy="8" r="1.5" />
+          <circle cx="10" cy="8" r="1.5" />
+          <circle cx="6" cy="13" r="1.5" />
+          <circle cx="10" cy="13" r="1.5" />
+        </svg>
+      </div>
+
+      <app-dynamic-control [control]="control"></app-dynamic-control>
+
+      <button class="remove-btn" (click)="removeControl(control, $event)">
+        ×
+      </button>
+    </div>
+  </div>
+</div>

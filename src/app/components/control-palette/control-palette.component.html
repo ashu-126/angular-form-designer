@@ -1,0 +1,12 @@
+<h3>Controls</h3>
+<div class="controls-list">
+  <div
+    class="control-item"
+    *ngFor="let control of controls"
+    draggable="true"
+    (dragstart)="onDragStart($event, control)"
+    (dragend)="onDragEnd($event)"
+  >
+    {{ control.label }}
+  </div>
+</div>
